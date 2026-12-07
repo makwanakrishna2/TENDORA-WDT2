@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tendora | Home</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f6f1e9;
+    color:#171717;
+    transition:0.3s;
+}
+
+/* DARK MODE */
+
+body.dark{
+    background:#171717;
+    color:white;
+}
+
+body.dark .gallery{
+    background:#222;
+    color:white;
+}
+
+body.dark .search-box input{
+    background:#333;
+    color:white;
+    border-color:#666;
+}
+
+/* NAVIGATION */
+
+nav{
+    background:#111;
+    padding:18px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.logo a{
+    color:#d1a354;
+    font-size:28px;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.logo a:hover{
+    color:white;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:15px;
+}
+
+nav a:hover{
+    color:#d1a354;
+}
+
+.menu-btn{
+    display:none;
+    background:#d1a354;
+    color:#111;
+    border:0;
+    padding:10px 15px;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.theme-btn{
+    background:#d1a354;
+    color:#111;
+    border:0;
+    padding:10px;
+    margin-left:15px;
+    cursor:pointer;
+}
+
+/* SEARCH */
+
+.search-box{
+    text-align:center;
+    margin-top:25px;
+    padding:0 15px;
+}
+
+.search-box input{
+    width:250px;
+    max-width:65%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:4px;
+}
+
+.search-box button{
+    padding:12px 18px;
+    background:#111;
+    color:white;
+    border:0;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+#searchResult{
+    margin-top:10px;
+    font-size:14px;
+}
+
+/* HERO SLIDER */
+
+.hero-slider{
+    position:relative;
+    min-height:600px;
+    overflow:hidden;
+}
+
+.slide{
+    display:none;
+    min-height:600px;
+    background-size:cover;
+    background-position:center;
+    align-items:center;
+    padding:60px;
+}
+
+.slide.active{
+    display:flex;
+}
+
+.slide1{
+    background-image:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url("https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1600&q=80");
+}
+
+.slide2{
+    background-image:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=80");
+}
+
+.slide3{
+    background-image:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1600&q=80");
+}
+
+/* HERO CONTENT */
+
+.hero-content{
+    color:white;
+    max-width:650px;
+}
+
+.hero-content h1{
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+.hero-content h1 span{
+    color:#d1a354;
+}
+
+.hero-content p{
+    font-size:18px;
+    line-height:1.7;
+    margin-bottom:30px;
+}
+
+/* BUTTON */
+
+.btn{
+    display:inline-block;
+    padding:14px 30px;
+    background:#d1a354;
+    color:#111;
+    text-decoration:none;
+    font-weight:bold;
+    border-radius:4px;
+}
+
+.btn:hover{
+    background:white;
+}
+
+/* SLIDER BUTTONS */
+
+.slider-controls{
+    position:absolute;
+    width:100%;
+    top:50%;
+    display:flex;
+    justify-content:space-between;
+    padding:0 20px;
+    transform:translateY(-50%);
+}
+
+.slider-controls button{
+    background:#d1a354;
+    border:none;
+    padding:14px 18px;
+    font-size:20px;
+    cursor:pointer;
+    border-radius:4px;
+}
+
+/* SLIDER DOTS */
+
+.slider-dots{
+    position:absolute;
+    bottom:25px;
+    width:100%;
+    text-align:center;
+}
+
+.dot{
+    display:inline-block;
+    width:12px;
+    height:12px;
+    background:white;
+    border-radius:50%;
+    margin:5px;
+    cursor:pointer;
+}
+
+.dot.active{
+    background:#d1a354;
+}
+
+/* GALLERY */
+
+.gallery{
+    padding:45px 30px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.gallery h2{
+    font-size:32px;
+    margin-bottom:25px;
+}
+
+.gallery-images{
+    max-width:1100px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.gallery-images img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.gallery-images img:hover{
+    transform:scale(1.03);
+}
+
+/* IMAGE PREVIEW */
+
+.image-preview{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.9);
+    z-index:1000;
+    justify-content:center;
+    align-items:center;
+}
+
+.image-preview img{
+    max-width:85%;
+    max-height:85%;
+    border-radius:10px;
+}
+
+.close-preview{
+    position:absolute;
+    top:20px;
+    right:35px;
+    color:white;
+    font-size:40px;
+    cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:25px;
+    margin-top:50px;
+}
+
+footer span{
+    color:#d1a354;
+}
+
+footer a{
+    color:white;
+    text-decoration:none;
+    margin:5px;
+    display:inline-block;
+}
+
+footer a:hover{
+    color:#d1a354;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .gallery-images{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:800px){
+
+    nav{
+        padding:18px 20px;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .nav-links{
+        display:none;
+        flex-direction:column;
+        width:100%;
+        padding-top:15px;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    nav a{
+        margin:10px;
+    }
+
+    .theme-btn{
+        margin:10px;
+    }
+
+    .slide{
+        padding:30px;
+        min-height:500px;
+    }
+
+    .hero-content h1{
+        font-size:42px;
+    }
+
+    .gallery-images{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .search-box input{
+        width:65%;
+    }
+
+    .slider-controls{
+        padding:0 10px;
+    }
+
+    .slider-controls button{
+        padding:10px 13px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+
+<nav>
+
+    <div class="logo">
+        <a href="home.html">Tendora</a>
+    </div>
+
+    <button class="menu-btn" id="menuBtn">☰</button>
+
+    <div class="nav-links" id="navLinks">
+
+        <a href="home.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="cart.html">Cart</a>
+        <a href="wishlist.html">Wishlist</a>
+
+        <button class="theme-btn" id="themeBtn">
+            🌙 Theme
+        </button>
+
+    </div>
+
+</nav>
+
+<!-- SEARCH BAR -->
+
+<div class="search-box">
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search Tendora..."
+    >
+
+    <button id="searchBtn">Search</button>
+
+    <p id="searchResult"></p>
+
+</div>
+
+<!-- HERO IMAGE SLIDER -->
+
+<section class="hero-slider" id="heroSlider">
+
+    <div class="slide slide1 active">
+
+        <div class="hero-content">
+
+            <h1>
+                Your Style,
+                <span>Your Identity.</span>
+            </h1>
+
+            <p>
+                Discover trendy clothes and accessories designed
+                to make your style unique and confident.
+            </p>
+
+            <a href="shop.html" class="btn">
+                Shop Now
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="slide slide2">
+
+        <div class="hero-content">
+
+            <h1>
+                Discover
+                <span>New Fashion.</span>
+            </h1>
+
+            <p>
+                Find modern and elegant fashion for every occasion.
+            </p>
+
+            <a href="categories.html" class="btn">
+                Explore Categories
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="slide slide3">
+
+        <div class="hero-content">
+
+            <h1>
+                Be Unique,
+                <span>Be Stylish.</span>
+            </h1>
+
+            <p>
+                Explore your favourite fashion collection at Tendora.
+            </p>
+
+            <a href="shop.html" class="btn">
+                Explore Now
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- PREVIOUS / NEXT -->
+
+    <div class="slider-controls">
+
+        <button id="prevSlide">❮</button>
+
+        <button id="nextSlide">❯</button>
+
+    </div>
+
+    <!-- SLIDER DOTS -->
+
+    <div class="slider-dots">
+
+        <span class="dot active" data-slide="0"></span>
+        <span class="dot" data-slide="1"></span>
+        <span class="dot" data-slide="2"></span>
+
+    </div>
+
+</section>
+
+<!-- IMAGE GALLERY -->
+
+<section class="gallery" id="gallerySection">
+
+    <h2>Explore Our Fashion</h2>
+
+    <div class="gallery-images">
+
+        <img
+            src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80"
+            alt="Women Fashion"
+            class="gallery-image">
+
+        <img
+            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80"
+            alt="Men Fashion"
+            class="gallery-image">
+
+        <img
+            src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=600&q=80"
+            alt="Fashion Collection"
+            class="gallery-image">
+
+    </div>
+
+</section>
+
+<!-- IMAGE PREVIEW -->
+
+<div class="image-preview" id="imagePreview">
+
+    <span class="close-preview" id="closePreview">
+        &times;
+    </span>
+
+    <img id="largeImage" src="" alt="Large Preview">
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>© 2026 <span>Tendora</span> | All Rights Reserved</p>
+
+    <br>
+
+    <a href="home.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="categories.html">Categories</a>
+    <a href="about.html">About</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Login</a>
+    <a href="cart.html">Cart</a>
+    <a href="wishlist.html">Wishlist</a>
+
+</footer>
+
+<script>
+
+/* MOBILE MENU */
+
+document.getElementById("menuBtn").onclick=function(){
+
+    document.getElementById("navLinks").classList.toggle("active");
+
+};
+
+/* DARK AND LIGHT MODE */
+
+document.getElementById("themeBtn").onclick=function(){
+
+    document.body.classList.toggle("dark");
+
+    if(document.body.classList.contains("dark")){
+
+        this.innerHTML="☀️ Light";
+
+        localStorage.setItem("tendoraTheme","dark");
+
+    }
+    else{
+
+        this.innerHTML="🌙 Theme";
+
+        localStorage.setItem("tendoraTheme","light");
+
+    }
+
+};
+
+/* SAVE THEME */
+
+if(localStorage.getItem("tendoraTheme")==="dark"){
+
+    document.body.classList.add("dark");
+
+    document.getElementById("themeBtn").innerHTML="☀️ Light";
+
+}
+
+/* IMAGE SLIDER */
+
+const slides=document.querySelectorAll(".slide");
+const dots=document.querySelectorAll(".dot");
+
+let currentSlide=0;
+
+function showSlide(index){
+
+    slides.forEach(function(slide){
+
+        slide.classList.remove("active");
+
+    });
+
+    dots.forEach(function(dot){
+
+        dot.classList.remove("active");
+
+    });
+
+    currentSlide=index;
+
+    slides[currentSlide].classList.add("active");
+    dots[currentSlide].classList.add("active");
+
+}
+
+/* NEXT SLIDE */
+
+document.getElementById("nextSlide").onclick=function(){
+
+    currentSlide++;
+
+    if(currentSlide>=slides.length){
+
+        currentSlide=0;
+
+    }
+
+    showSlide(currentSlide);
+
+};
+
+/* PREVIOUS SLIDE */
+
+document.getElementById("prevSlide").onclick=function(){
+
+    currentSlide--;
+
+    if(currentSlide<0){
+
+        currentSlide=slides.length-1;
+
+    }
+
+    showSlide(currentSlide);
+
+};
+
+/* DOT CLICK */
+
+dots.forEach(function(dot){
+
+    dot.onclick=function(){
+
+        let index=Number(this.getAttribute("data-slide"));
+
+        showSlide(index);
+
+    };
+
+});
+
+/* AUTOMATIC SLIDER */
+
+setInterval(function(){
+
+    currentSlide++;
+
+    if(currentSlide>=slides.length){
+
+        currentSlide=0;
+
+    }
+
+    showSlide(currentSlide);
+
+},5000);
+
+/* IMAGE GALLERY PREVIEW */
+
+const galleryImages=document.querySelectorAll(".gallery-image");
+
+const imagePreview=document.getElementById("imagePreview");
+
+const largeImage=document.getElementById("largeImage");
+
+galleryImages.forEach(function(img){
+
+    img.onclick=function(){
+
+        imagePreview.style.display="flex";
+
+        largeImage.src=this.src;
+
+    };
+
+});
+
+/* CLOSE IMAGE PREVIEW */
+
+document.getElementById("closePreview").onclick=function(){
+
+    imagePreview.style.display="none";
+
+};
+
+imagePreview.onclick=function(event){
+
+    if(event.target===imagePreview){
+
+        imagePreview.style.display="none";
+
+    }
+
+};
+
+/* SEARCH FUNCTION */
+
+const searchInput=document.getElementById("searchInput");
+
+const searchBtn=document.getElementById("searchBtn");
+
+const searchResult=document.getElementById("searchResult");
+
+function searchPage(){
+
+    let searchText=searchInput.value.trim().toLowerCase();
+
+    if(searchText===""){
+
+        searchResult.innerText="Please enter something to search.";
+
+        return;
+
+    }
+
+    let items=document.querySelectorAll(
+        ".hero-content h1, .hero-content p, .gallery h2, .gallery-image"
+    );
+
+    let found=false;
+
+    let target=null;
+
+    items.forEach(function(item){
+
+        let content=(item.innerText || item.alt || "").toLowerCase();
+
+        if(content.includes(searchText)){
+
+            found=true;
+
+            if(!target){
+
+                target=item;
+
+            }
+
+        }
+
+    });
+
+    if(found){
+
+        searchResult.innerText="Search result found!";
+
+        target.scrollIntoView({
+
+            behavior:"smooth",
+            block:"center"
+
+        });
+
+    }
+    else{
+
+        searchResult.innerText="No results found.";
+
+    }
+
+}
+
+searchBtn.onclick=searchPage;
+
+searchInput.addEventListener("keydown",function(event){
+
+    if(event.key==="Enter"){
+
+        searchPage();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

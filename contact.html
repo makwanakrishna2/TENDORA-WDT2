@@ -1,0 +1,859 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tendora | Contact</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f6f1e9;
+    color:#171717;
+    transition:0.3s;
+}
+
+body.dark{
+    background:#171717;
+    color:white;
+}
+
+body.dark .form,
+body.dark .gallery{
+    background:#292929;
+}
+
+body.dark .header p{
+    color:#ccc;
+}
+
+body.dark input,
+body.dark textarea{
+    background:#444;
+    color:white;
+    border-color:#666;
+}
+
+body.dark .form h2{
+    color:white;
+}
+
+/* NAVBAR */
+nav{
+    background:#111;
+    padding:18px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.logo{
+    color:#d1a354;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.logo a{
+    color:#d1a354;
+    text-decoration:none;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+}
+
+.nav-links a:hover{
+    color:#d1a354;
+}
+
+.menu-btn{
+    display:none;
+    background:#d1a354;
+    color:#111;
+    border:0;
+    padding:9px 13px;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.theme-btn{
+    background:#d1a354;
+    color:#111;
+    border:0;
+    padding:9px 13px;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+/* SEARCH */
+.search-box{
+    text-align:center;
+    padding:20px;
+}
+
+.search-box input{
+    width:250px;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:4px;
+}
+
+.search-box button{
+    padding:12px 18px;
+    background:#d1a354;
+    border:0;
+    cursor:pointer;
+}
+
+#searchResult{
+    margin-top:10px;
+    font-size:14px;
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    padding:60px 20px 30px;
+}
+
+.header h1{
+    font-size:45px;
+}
+
+.header p{
+    color:#666;
+    margin-top:10px;
+}
+
+/* CONTACT */
+.contact{
+    max-width:1000px;
+    margin:30px auto 70px;
+    padding:30px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.info{
+    background:#111;
+    color:white;
+    padding:35px;
+    border-radius:8px;
+}
+
+.info h2{
+    color:#d1a354;
+    margin-bottom:25px;
+}
+
+.info p{
+    margin-bottom:20px;
+    line-height:1.6;
+}
+
+.form{
+    background:white;
+    padding:35px;
+    border-radius:8px;
+}
+
+.form h2{
+    margin-bottom:20px;
+}
+
+input,textarea{
+    width:100%;
+    padding:13px;
+    margin-bottom:5px;
+    border:1px solid #ccc;
+    border-radius:4px;
+    font-family:Arial;
+}
+
+textarea{
+    height:130px;
+    resize:vertical;
+}
+
+.form button{
+    background:#111;
+    color:white;
+    border:0;
+    padding:13px 25px;
+    border-radius:4px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.form button:hover{
+    background:#d1a354;
+    color:#111;
+}
+
+/* ERROR MESSAGE */
+.error{
+    color:red;
+    font-size:13px;
+    display:block;
+    min-height:15px;
+    margin-bottom:12px;
+}
+
+.form-message{
+    margin-top:15px;
+    font-size:14px;
+    font-weight:bold;
+}
+
+.success-message{
+    color:green;
+}
+
+/* IMAGE SLIDER */
+.gallery{
+    max-width:850px;
+    margin:40px auto 70px;
+    padding:25px;
+    background:white;
+    border-radius:8px;
+    text-align:center;
+}
+
+.gallery h2{
+    margin-bottom:20px;
+}
+
+.slider img{
+    width:100%;
+    max-height:400px;
+    object-fit:cover;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.slider-buttons{
+    margin-top:15px;
+}
+
+.slider-buttons button{
+    padding:12px 22px;
+    margin:5px;
+    background:#d1a354;
+    border:0;
+    cursor:pointer;
+    border-radius:4px;
+}
+
+/* IMAGE PREVIEW */
+.preview{
+    display:none;
+    position:fixed;
+    z-index:1000;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.preview img{
+    max-width:90%;
+    max-height:85%;
+    border-radius:8px;
+}
+
+.close-preview{
+    position:absolute;
+    top:20px;
+    right:30px;
+    color:white;
+    font-size:35px;
+    cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+footer span{
+    color:#d1a354;
+}
+
+.footer-links{
+    margin-top:15px;
+}
+
+.footer-links a{
+    color:white;
+    text-decoration:none;
+    margin:0 8px;
+    font-size:14px;
+}
+
+.footer-links a:hover{
+    color:#d1a354;
+}
+
+/* MOBILE */
+@media(max-width:800px){
+
+    nav{
+        padding:18px 20px;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .nav-links{
+        display:none;
+        width:100%;
+        flex-direction:column;
+        padding:15px 0;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .contact{
+        grid-template-columns:1fr;
+    }
+
+    .gallery{
+        margin:30px 15px;
+    }
+}
+
+@media(max-width:600px){
+
+    .search-box input{
+        width:65%;
+    }
+
+    .footer-links a{
+        display:inline-block;
+        margin:6px;
+    }
+
+    .header h1{
+        font-size:35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+
+    <div class="logo">
+        <a href="home.html">Tendora</a>
+    </div>
+
+    <button class="menu-btn" id="menuBtn">☰</button>
+
+    <div class="nav-links" id="navLinks">
+
+        <a href="home.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="cart.html">Cart</a>
+        <a href="wishlist.html">Wishlist</a>
+
+        <button class="theme-btn" id="themeBtn">
+            🌙 Theme
+        </button>
+
+    </div>
+</nav>
+
+<!-- SEARCH BAR -->
+<div class="search-box">
+
+    <input type="text" id="searchInput"
+    placeholder="Search Tendora...">
+
+    <button id="searchBtn">Search</button>
+
+    <p id="searchResult"></p>
+
+</div>
+
+<!-- HEADER -->
+<section class="header">
+
+    <h1>Contact Us</h1>
+
+    <p>We would love to hear from you.</p>
+
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact" id="contactSection">
+
+    <div class="info">
+
+        <h2>Get In Touch</h2>
+
+        <p>
+            Have a question about our products?
+            Contact the Tendora team.
+        </p>
+
+        <p>📧 Email: support@tendora.com</p>
+
+        <p>📞 Phone: +91 98765 43210</p>
+
+        <p>📍 Location: Ahmedabad, Gujarat, India</p>
+
+    </div>
+
+    <div class="form">
+
+        <h2>Send Us a Message</h2>
+
+        <form id="contactForm" novalidate>
+
+            <input
+                type="text"
+                id="contactName"
+                placeholder="Your Name"
+            >
+            <span class="error" id="nameError"></span>
+
+            <input
+                type="email"
+                id="contactEmail"
+                placeholder="Your Email"
+            >
+            <span class="error" id="emailError"></span>
+
+            <input
+                type="tel"
+                id="contactMobile"
+                placeholder="Mobile Number"
+                maxlength="10"
+            >
+            <span class="error" id="mobileError"></span>
+
+            <input
+                type="text"
+                id="contactSubject"
+                placeholder="Subject"
+            >
+            <span class="error" id="subjectError"></span>
+
+            <textarea
+                id="contactMessage"
+                placeholder="Your Message"
+            ></textarea>
+            <span class="error" id="messageError"></span>
+
+            <button type="submit">
+                Send Message
+            </button>
+
+            <p id="formMessage" class="form-message"></p>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- IMAGE SLIDER -->
+<section class="gallery">
+
+    <h2>Tendora Fashion Gallery</h2>
+
+    <div class="slider">
+
+        <img id="slideImage"
+        src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1000"
+        alt="Fashion Gallery Image">
+
+    </div>
+
+    <div class="slider-buttons">
+
+        <button id="prevBtn">Previous</button>
+        <button id="nextBtn">Next</button>
+
+    </div>
+
+    <p>Click on the image to view it larger.</p>
+
+</section>
+
+<!-- IMAGE PREVIEW -->
+<div class="preview" id="imagePreview">
+
+    <span class="close-preview" id="closePreview">&times;</span>
+
+    <img id="previewImage" src="" alt="Large Image Preview">
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+
+    © 2026 <span>Tendora</span> | All Rights Reserved
+
+    <div class="footer-links">
+
+        <a href="home.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="cart.html">Cart</a>
+        <a href="wishlist.html">Wishlist</a>
+
+    </div>
+
+</footer>
+
+<script>
+
+/* MOBILE MENU */
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function(){
+
+    navLinks.classList.toggle("active");
+
+});
+
+/* DARK / LIGHT THEME */
+document.getElementById("themeBtn").onclick=function(){
+
+    document.body.classList.toggle("dark");
+
+    if(document.body.classList.contains("dark")){
+
+        this.innerHTML="☀️ Light";
+        localStorage.setItem("tendoraTheme","dark");
+
+    }
+    else{
+
+        this.innerHTML="🌙 Theme";
+        localStorage.setItem("tendoraTheme","light");
+
+    }
+
+};
+
+if(localStorage.getItem("tendoraTheme")==="dark"){
+
+    document.body.classList.add("dark");
+    document.getElementById("themeBtn").innerHTML="☀️ Light";
+
+}
+
+/* CONTACT FORM VALIDATION */
+
+const contactForm = document.getElementById("contactForm");
+
+const nameInput = document.getElementById("contactName");
+const emailInput = document.getElementById("contactEmail");
+const mobileInput = document.getElementById("contactMobile");
+const subjectInput = document.getElementById("contactSubject");
+const messageInput = document.getElementById("contactMessage");
+
+const formMessage = document.getElementById("formMessage");
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const mobilePattern = /^[0-9]{10}$/;
+
+function validateName(){
+
+    const name = nameInput.value.trim();
+
+    if(name === ""){
+        document.getElementById("nameError").innerText =
+        "Please enter your name.";
+        return false;
+    }
+
+    if(name.length < 3){
+        document.getElementById("nameError").innerText =
+        "Name must be at least 3 characters.";
+        return false;
+    }
+
+    document.getElementById("nameError").innerText = "";
+    return true;
+
+}
+
+function validateEmail(){
+
+    const email = emailInput.value.trim();
+
+    if(email === ""){
+        document.getElementById("emailError").innerText =
+        "Please enter your email.";
+        return false;
+    }
+
+    if(!emailPattern.test(email)){
+        document.getElementById("emailError").innerText =
+        "Please enter a valid email address.";
+        return false;
+    }
+
+    document.getElementById("emailError").innerText = "";
+    return true;
+
+}
+
+function validateMobile(){
+
+    const mobile = mobileInput.value.trim();
+
+    if(mobile === ""){
+        document.getElementById("mobileError").innerText =
+        "Please enter your mobile number.";
+        return false;
+    }
+
+    if(!mobilePattern.test(mobile)){
+        document.getElementById("mobileError").innerText =
+        "Enter a valid 10-digit mobile number.";
+        return false;
+    }
+
+    document.getElementById("mobileError").innerText = "";
+    return true;
+
+}
+
+function validateSubject(){
+
+    const subject = subjectInput.value.trim();
+
+    if(subject === ""){
+        document.getElementById("subjectError").innerText =
+        "Please enter a subject.";
+        return false;
+    }
+
+    document.getElementById("subjectError").innerText = "";
+    return true;
+
+}
+
+function validateMessage(){
+
+    const message = messageInput.value.trim();
+
+    if(message === ""){
+        document.getElementById("messageError").innerText =
+        "Please enter your message.";
+        return false;
+    }
+
+    if(message.length < 10){
+        document.getElementById("messageError").innerText =
+        "Message must be at least 10 characters.";
+        return false;
+    }
+
+    document.getElementById("messageError").innerText = "";
+    return true;
+
+}
+
+/* CLICK PAR TURANT ERROR SHOW */
+
+nameInput.addEventListener("focus",validateName);
+emailInput.addEventListener("focus",validateEmail);
+mobileInput.addEventListener("focus",validateMobile);
+subjectInput.addEventListener("focus",validateSubject);
+messageInput.addEventListener("focus",validateMessage);
+
+/* TYPE KARNE PAR ERROR CHECK */
+
+nameInput.addEventListener("input",validateName);
+emailInput.addEventListener("input",validateEmail);
+mobileInput.addEventListener("input",validateMobile);
+subjectInput.addEventListener("input",validateSubject);
+messageInput.addEventListener("input",validateMessage);
+
+/* FORM SUBMIT */
+
+contactForm.addEventListener("submit",function(event){
+
+    event.preventDefault();
+
+    const validName = validateName();
+    const validEmail = validateEmail();
+    const validMobile = validateMobile();
+    const validSubject = validateSubject();
+    const validMessage = validateMessage();
+
+    if(!validName || !validEmail || !validMobile ||
+       !validSubject || !validMessage){
+
+        formMessage.innerText = "Please correct all errors above.";
+        formMessage.className = "form-message";
+        return;
+
+    }
+
+    formMessage.innerText =
+    "Thank you! Your message has been submitted successfully.";
+
+    formMessage.className = "form-message success-message";
+
+    contactForm.reset();
+
+});
+
+/* IMAGE SLIDER */
+const images = [
+    "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1000",
+    "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1000",
+    "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1000",
+    "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1000"
+];
+
+let currentImage = 0;
+
+const slideImage = document.getElementById("slideImage");
+
+function showImage(){
+
+    slideImage.src = images[currentImage];
+
+}
+
+document.getElementById("nextBtn").addEventListener("click",function(){
+
+    currentImage++;
+
+    if(currentImage >= images.length){
+        currentImage = 0;
+    }
+
+    showImage();
+
+});
+
+document.getElementById("prevBtn").addEventListener("click",function(){
+
+    currentImage--;
+
+    if(currentImage < 0){
+        currentImage = images.length - 1;
+    }
+
+    showImage();
+
+});
+
+/* IMAGE GALLERY PREVIEW */
+const imagePreview = document.getElementById("imagePreview");
+const previewImage = document.getElementById("previewImage");
+
+slideImage.addEventListener("click",function(){
+
+    imagePreview.style.display = "flex";
+    previewImage.src = slideImage.src;
+
+});
+
+document.getElementById("closePreview").addEventListener("click",function(){
+
+    imagePreview.style.display = "none";
+
+});
+
+imagePreview.addEventListener("click",function(event){
+
+    if(event.target === imagePreview){
+        imagePreview.style.display = "none";
+    }
+
+});
+
+/* SEARCH FUNCTION */
+const searchInput = document.getElementById("searchInput");
+const searchBtn = document.getElementById("searchBtn");
+const searchResult = document.getElementById("searchResult");
+
+function searchPage(){
+
+    const searchText = searchInput.value.trim().toLowerCase();
+
+    if(searchText === ""){
+        searchResult.innerText = "Please enter something to search.";
+        return;
+    }
+
+    const pageText = document.querySelector("body").innerText.toLowerCase();
+
+    if(pageText.includes(searchText)){
+
+        searchResult.innerText = "Search result found!";
+
+        document.getElementById("contactSection").scrollIntoView({
+            behavior:"smooth"
+        });
+
+    }
+    else{
+
+        searchResult.innerText = "No results found.";
+
+    }
+
+}
+
+searchBtn.addEventListener("click",searchPage);
+
+searchInput.addEventListener("keydown",function(event){
+
+    if(event.key === "Enter"){
+        searchPage();
+    }
+
+});
+
+</script>
+
+</body>
+</html>

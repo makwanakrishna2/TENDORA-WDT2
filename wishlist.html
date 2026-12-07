@@ -1,0 +1,665 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tendora | Wishlist</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f6f1e9;
+    color:#171717;
+    transition:0.3s;
+}
+
+/* DARK MODE */
+
+body.dark{
+    background:#171717;
+    color:white;
+}
+
+body.dark .header p{
+    color:#ccc;
+}
+
+body.dark .search-box input{
+    background:#444;
+    color:white;
+    border-color:#666;
+}
+
+nav{
+    background:#111;
+    padding:18px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.logo{
+    color:#d1a354;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.logo a{
+    color:#d1a354;
+    text-decoration:none;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+}
+
+nav a:hover{
+    color:#d1a354;
+}
+
+.menu-btn{
+    display:none;
+    color:white;
+    background:#d1a354;
+    border:none;
+    padding:9px 13px;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.theme-btn{
+    background:#d1a354;
+    color:#111;
+    border:none;
+    padding:9px 13px;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+/* HEADER */
+
+.header{
+    text-align:center;
+    padding:60px 20px 30px;
+}
+
+.header h1{
+    font-size:45px;
+}
+
+.header p{
+    color:#777;
+    margin-top:10px;
+}
+
+/* SEARCH */
+
+.search-box{
+    text-align:center;
+    margin:20px;
+}
+
+.search-box input{
+    width:90%;
+    max-width:450px;
+    padding:13px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:16px;
+}
+
+/* WISHLIST */
+
+.wishlist{
+    max-width:1100px;
+    margin:30px auto 70px;
+    padding:20px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.card{
+    background:white;
+    color:#171717;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.card img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card img:hover{
+    transform:scale(1.04);
+}
+
+.info{
+    padding:20px;
+}
+
+.info h3{
+    margin-bottom:10px;
+}
+
+.price{
+    color:#b18435;
+    font-weight:bold;
+    font-size:20px;
+    margin-bottom:15px;
+}
+
+.btn{
+    display:inline-block;
+    padding:10px 15px;
+    background:#111;
+    color:white;
+    text-decoration:none;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+    margin:4px 2px;
+}
+
+.btn:hover{
+    background:#d1a354;
+    color:#111;
+}
+
+.remove{
+    background:#a83232;
+}
+
+.remove:hover{
+    background:#d9534f;
+    color:white;
+}
+
+.empty{
+    text-align:center;
+    grid-column:1/-1;
+    padding:40px;
+    font-size:20px;
+}
+
+.empty a{
+    display:inline-block;
+    margin-top:20px;
+    background:#d1a354;
+    color:#111;
+    padding:12px 20px;
+    border-radius:5px;
+    text-decoration:none;
+}
+
+/* IMAGE PREVIEW */
+
+.preview{
+    display:none;
+    position:fixed;
+    z-index:1000;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.9);
+    justify-content:center;
+    align-items:center;
+}
+
+.preview img{
+    max-width:85%;
+    max-height:85%;
+    border-radius:8px;
+}
+
+.close{
+    position:absolute;
+    top:20px;
+    right:35px;
+    color:white;
+    font-size:40px;
+    cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:30px 20px;
+}
+
+footer span{
+    color:#d1a354;
+}
+
+.footer-links{
+    margin-bottom:18px;
+}
+
+.footer-links a{
+    color:white;
+    text-decoration:none;
+    margin:0 10px;
+    font-size:14px;
+}
+
+.footer-links a:hover{
+    color:#d1a354;
+}
+
+.footer-logo{
+    color:#d1a354;
+    font-size:22px;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.footer-logo:hover{
+    color:white;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+
+    nav{
+        padding:18px 20px;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .nav-links{
+        display:none;
+        flex-direction:column;
+        width:100%;
+        padding:20px 0;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .wishlist{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:550px){
+
+    .wishlist{
+        grid-template-columns:1fr;
+    }
+
+    .header h1{
+        font-size:35px;
+    }
+
+    .footer-links a{
+        display:inline-block;
+        margin:6px 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">
+        <a href="home.html">Tendora</a>
+    </div>
+
+    <button class="menu-btn" id="menuBtn">☰</button>
+
+    <div class="nav-links" id="navLinks">
+
+        <a href="home.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="cart.html">Cart</a>
+        <a href="wishlist.html">Wishlist</a>
+
+        <button class="theme-btn" id="themeBtn">
+            🌙 Theme
+        </button>
+
+    </div>
+
+</nav>
+
+<!-- HEADER -->
+
+<section class="header">
+
+    <h1>My Wishlist</h1>
+
+    <p>Your favourite Tendora products.</p>
+
+</section>
+
+<!-- SEARCH -->
+
+<div class="search-box">
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Search wishlist products..."
+    >
+
+</div>
+
+<!-- WISHLIST PRODUCTS -->
+
+<section class="wishlist" id="wishlist">
+
+</section>
+
+<!-- IMAGE PREVIEW -->
+
+<div class="preview" id="preview">
+
+    <span class="close" id="closePreview">&times;</span>
+
+    <img id="previewImg" src="" alt="Product Preview">
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p style="margin-bottom:18px;">
+        © 2026 <span>Tendora</span> | Your Style, Your Identity
+    </p>
+
+    <div class="footer-links">
+
+        <a href="home.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="cart.html">Cart</a>
+        <a href="wishlist.html">Wishlist</a>
+
+    </div>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* 1. MOBILE MENU */
+
+document.getElementById("menuBtn").onclick=function(){
+
+    document.getElementById("navLinks").classList.toggle("active");
+
+};
+
+
+/* 2. DARK / LIGHT MODE */
+
+document.getElementById("themeBtn").onclick=function(){
+
+    document.body.classList.toggle("dark");
+
+    if(document.body.classList.contains("dark")){
+
+        this.innerHTML="☀️ Light";
+
+        localStorage.setItem("tendoraTheme","dark");
+
+    }
+    else{
+
+        this.innerHTML="🌙 Theme";
+
+        localStorage.setItem("tendoraTheme","light");
+
+    }
+
+};
+
+/* LOAD SAVED THEME */
+
+if(localStorage.getItem("tendoraTheme")==="dark"){
+
+    document.body.classList.add("dark");
+
+    document.getElementById("themeBtn").innerHTML="☀️ Light";
+
+}
+
+
+/* 3. LOAD WISHLIST PRODUCTS */
+
+let wishlist = JSON.parse(localStorage.getItem("tendoraWishlist")) || [];
+
+const wishlistSection = document.getElementById("wishlist");
+
+function saveWishlist(){
+
+    localStorage.setItem("tendoraWishlist",JSON.stringify(wishlist));
+
+}
+
+
+/* DISPLAY PRODUCTS */
+
+function displayWishlist(){
+
+    wishlistSection.innerHTML="";
+
+    if(wishlist.length===0){
+
+        wishlistSection.innerHTML=`
+            <div class="empty">
+                <h2>Your Wishlist is Empty!</h2>
+                <p style="margin-top:10px;">
+                    Add your favourite products from the Shop.
+                </p>
+                <a href="shop.html">Explore Products</a>
+            </div>
+        `;
+
+        return;
+
+    }
+
+    wishlist.forEach(function(product,index){
+
+        const card=document.createElement("div");
+
+        card.className="card";
+
+        const image=document.createElement("img");
+
+        image.src=product.image || "";
+        image.alt=product.name || "Wishlist Product";
+
+        image.addEventListener("click",function(){
+
+            showImage(image.src);
+
+        });
+
+        const info=document.createElement("div");
+
+        info.className="info";
+
+        const name=document.createElement("h3");
+
+        name.innerText=product.name;
+
+        const price=document.createElement("div");
+
+        price.className="price";
+        price.innerText="₹"+Number(product.price).toLocaleString("en-IN");
+
+        const cartButton=document.createElement("button");
+
+        cartButton.className="btn";
+        cartButton.innerText="Add to Cart";
+
+        cartButton.addEventListener("click",function(){
+
+            addToCart(index);
+
+        });
+
+        const removeButton=document.createElement("button");
+
+        removeButton.className="btn remove";
+        removeButton.innerText="Remove";
+
+        removeButton.addEventListener("click",function(){
+
+            removeProduct(index);
+
+        });
+
+        info.appendChild(name);
+        info.appendChild(price);
+        info.appendChild(cartButton);
+        info.appendChild(removeButton);
+
+        card.appendChild(image);
+        card.appendChild(info);
+
+        wishlistSection.appendChild(card);
+
+    });
+
+}
+
+
+/* 4. SEARCH PRODUCTS */
+
+function searchProducts(){
+
+    const input=document.getElementById("search").value.toLowerCase();
+
+    const cards=document.querySelectorAll(".card");
+
+    cards.forEach(function(card){
+
+        const name=card.querySelector("h3").innerText.toLowerCase();
+
+        card.style.display=name.includes(input) ? "" : "none";
+
+    });
+
+}
+
+document.getElementById("search").addEventListener("input",searchProducts);
+
+
+/* 5. IMAGE PREVIEW */
+
+function showImage(src){
+
+    document.getElementById("previewImg").src=src;
+
+    document.getElementById("preview").style.display="flex";
+
+}
+
+function closeImage(){
+
+    document.getElementById("preview").style.display="none";
+
+}
+
+document.getElementById("closePreview").addEventListener("click",closeImage);
+
+document.getElementById("preview").addEventListener("click",function(event){
+
+    if(event.target===this){
+
+        closeImage();
+
+    }
+
+});
+
+
+/* 6. REMOVE PRODUCT */
+
+function removeProduct(index){
+
+    wishlist.splice(index,1);
+
+    saveWishlist();
+
+    displayWishlist();
+
+}
+
+
+/* 7. ADD TO CART */
+
+function addToCart(index){
+
+    let cart=JSON.parse(localStorage.getItem("tendoraCart")) || [];
+
+    const product=wishlist[index];
+
+    cart.push({
+
+        name:product.name,
+        price:Number(product.price)
+
+    });
+
+    localStorage.setItem("tendoraCart",JSON.stringify(cart));
+
+    alert(product.name+" added to Cart!");
+
+}
+
+
+/* DISPLAY SAVED PRODUCTS */
+
+displayWishlist();
+
+</script>
+
+</body>
+</html>

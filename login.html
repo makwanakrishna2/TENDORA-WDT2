@@ -1,0 +1,781 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tendora | Login</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f6f1e9;
+    color:#171717;
+    transition:0.3s;
+}
+
+/* DARK MODE */
+body.dark{
+    background:#171717;
+    color:white;
+}
+
+body.dark .gallery{
+    background:#222;
+}
+
+body.dark .gallery h2{
+    color:white;
+}
+
+body.dark .search-box input{
+    background:#333;
+    color:white;
+    border-color:#666;
+}
+
+body.dark .login-box{
+    background:#292929;
+}
+
+body.dark .login-box p{
+    color:#ccc;
+}
+
+body.dark .login-box input{
+    background:#444;
+    color:white;
+}
+
+/* NAVIGATION */
+nav{
+    background:#111;
+    padding:18px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.logo a{
+    color:#d1a354;
+    font-size:28px;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:15px;
+}
+
+nav a:hover{
+    color:#d1a354;
+}
+
+.menu-btn{
+    display:none;
+    background:#d1a354;
+    color:#111;
+    border:0;
+    padding:10px 15px;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.theme-btn{
+    background:#d1a354;
+    color:#111;
+    border:0;
+    padding:10px;
+    margin-left:15px;
+    cursor:pointer;
+}
+
+/* SEARCH */
+.search-box{
+    text-align:center;
+    margin-top:25px;
+}
+
+.search-box input{
+    width:250px;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:4px;
+}
+
+.search-box button{
+    padding:12px 18px;
+    background:#d1a354;
+    border:0;
+    cursor:pointer;
+}
+
+#searchResult{
+    margin-top:10px;
+}
+
+/* LOGIN BOX */
+.login-box{
+    width:400px;
+    max-width:90%;
+    margin:50px auto;
+    background:#111;
+    padding:40px;
+    border-radius:8px;
+    color:white;
+}
+
+.login-box h1{
+    text-align:center;
+    color:#d1a354;
+    margin-bottom:10px;
+}
+
+.login-box p{
+    text-align:center;
+    color:#ccc;
+    margin-bottom:30px;
+}
+
+.login-box input{
+    width:100%;
+    padding:14px;
+    margin-bottom:5px;
+    border:0;
+    border-radius:4px;
+}
+
+.login-box button{
+    width:100%;
+    padding:14px;
+    background:#d1a354;
+    color:#111;
+    border:0;
+    font-weight:bold;
+    border-radius:4px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.login-box button:hover{
+    background:white;
+}
+
+.links{
+    text-align:center;
+    margin-top:20px;
+}
+
+.links p{
+    margin-bottom:10px;
+}
+
+.links a{
+    color:#d1a354;
+    text-decoration:none;
+}
+
+/* ERROR MESSAGE */
+.error{
+    color:#ff4d4d;
+    font-size:13px;
+    display:block;
+    min-height:15px;
+    margin-bottom:12px;
+}
+
+.form-message{
+    margin-top:15px;
+    font-size:14px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.success-message{
+    color:#4caf50 !important;
+}
+
+/* GALLERY */
+.gallery{
+    padding:40px 25px;
+    text-align:center;
+    background:#f6f1e9;
+}
+
+.gallery h2{
+    margin-bottom:20px;
+}
+
+.gallery-images{
+    max-width:1000px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.gallery-images img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.gallery-images img:hover{
+    transform:scale(1.03);
+}
+
+/* IMAGE PREVIEW */
+.image-preview{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    z-index:1000;
+    justify-content:center;
+    align-items:center;
+}
+
+.image-preview img{
+    max-width:85%;
+    max-height:85%;
+    border-radius:8px;
+}
+
+.close-preview{
+    position:absolute;
+    top:20px;
+    right:35px;
+    color:white;
+    font-size:40px;
+    cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+footer span{
+    color:#d1a354;
+}
+
+.footer-links{
+    margin-top:15px;
+}
+
+.footer-links a{
+    color:white;
+    text-decoration:none;
+    margin:8px;
+    display:inline-block;
+}
+
+.footer-links a:hover{
+    color:#d1a354;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+
+    nav{
+        padding:18px 20px;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .nav-links{
+        display:none;
+        flex-direction:column;
+        width:100%;
+        padding-top:15px;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    nav a{
+        margin:10px;
+    }
+
+    .theme-btn{
+        margin:10px;
+    }
+
+    .gallery-images{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+
+    .login-box{
+        padding:25px;
+    }
+
+    .search-box input{
+        width:60%;
+    }
+
+    .gallery-images{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+<nav>
+
+    <div class="logo">
+        <a href="home.html">Tendora</a>
+    </div>
+
+    <button class="menu-btn" id="menuBtn">☰</button>
+
+    <div class="nav-links" id="navLinks">
+
+        <a href="home.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="cart.html">Cart</a>
+        <a href="wishlist.html">Wishlist</a>
+
+        <button class="theme-btn" id="themeBtn">
+            🌙 Dark Mode
+        </button>
+
+    </div>
+
+</nav>
+
+<!-- SEARCH BAR -->
+<div class="search-box">
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search Tendora..."
+    >
+
+    <button id="searchBtn">Search</button>
+
+    <p id="searchResult"></p>
+
+</div>
+
+<!-- LOGIN FORM -->
+<div class="login-box" id="loginSection">
+
+    <h1>Welcome Back</h1>
+
+    <p>Login to your Tendora account</p>
+
+    <form id="loginForm" novalidate>
+
+        <input
+            type="email"
+            id="loginEmail"
+            placeholder="Email Address"
+        >
+
+        <span class="error" id="emailError"></span>
+
+        <input
+            type="password"
+            id="loginPassword"
+            placeholder="Password"
+        >
+
+        <span class="error" id="passwordError"></span>
+
+        <button type="submit">Login</button>
+
+        <p id="formMessage" class="form-message"></p>
+
+    </form>
+
+    <div class="links">
+
+        <p>Don't have an account?</p>
+
+        <a href="register.html">Create Account</a>
+
+    </div>
+
+</div>
+
+<!-- FASHION GALLERY -->
+<section class="gallery">
+
+    <h2>Explore Our Fashion</h2>
+
+    <div class="gallery-images">
+
+        <img
+            src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700"
+            alt="Women Fashion"
+            class="gallery-image"
+        >
+
+        <img
+            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=700"
+            alt="Men Fashion"
+            class="gallery-image"
+        >
+
+        <img
+            src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=700"
+            alt="Fashion Collection"
+            class="gallery-image"
+        >
+
+    </div>
+
+</section>
+
+<!-- IMAGE PREVIEW -->
+<div class="image-preview" id="imagePreview">
+
+    <span class="close-preview" id="closePreview">
+        &times;
+    </span>
+
+    <img id="largeImage" src="" alt="Large Image">
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+
+    © 2026 <span>Tendora</span> | Your Style, Your Identity
+
+    <div class="footer-links">
+
+        <a href="home.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="cart.html">Cart</a>
+        <a href="wishlist.html">Wishlist</a>
+
+    </div>
+
+</footer>
+
+<script>
+
+/* MOBILE MENU */
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",function(){
+
+    navLinks.classList.toggle("active");
+
+});
+
+/* DARK MODE */
+const themeBtn = document.getElementById("themeBtn");
+
+function applyTheme(){
+
+    if(localStorage.getItem("tendoraTheme") === "dark"){
+
+        document.body.classList.add("dark");
+        themeBtn.innerText = "☀️ Light Mode";
+
+    }
+    else{
+
+        document.body.classList.remove("dark");
+        themeBtn.innerText = "🌙 Dark Mode";
+
+    }
+
+}
+
+applyTheme();
+
+themeBtn.addEventListener("click",function(){
+
+    const isDark = document.body.classList.toggle("dark");
+
+    if(isDark){
+
+        localStorage.setItem("tendoraTheme","dark");
+        themeBtn.innerText = "☀️ Light Mode";
+
+    }
+    else{
+
+        localStorage.setItem("tendoraTheme","light");
+        themeBtn.innerText = "🌙 Dark Mode";
+
+    }
+
+});
+
+/* LOGIN FORM VALIDATION */
+
+const loginForm = document.getElementById("loginForm");
+
+const emailInput = document.getElementById("loginEmail");
+const passwordInput = document.getElementById("loginPassword");
+
+const formMessage = document.getElementById("formMessage");
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function validateEmail(){
+
+    const email = emailInput.value.trim();
+
+    if(email === ""){
+
+        document.getElementById("emailError").innerText =
+        "Please enter your email address.";
+
+        return false;
+
+    }
+
+    if(!emailPattern.test(email)){
+
+        document.getElementById("emailError").innerText =
+        "Please enter a valid email address.";
+
+        return false;
+
+    }
+
+    document.getElementById("emailError").innerText = "";
+
+    return true;
+
+}
+
+function validatePassword(){
+
+    const password = passwordInput.value;
+
+    if(password === ""){
+
+        document.getElementById("passwordError").innerText =
+        "Please enter your password.";
+
+        return false;
+
+    }
+
+    if(password.length < 8){
+
+        document.getElementById("passwordError").innerText =
+        "Password must contain at least 8 characters.";
+
+        return false;
+
+    }
+
+    document.getElementById("passwordError").innerText = "";
+
+    return true;
+
+}
+
+/* CLICK KARTE HI ERROR SHOW */
+
+emailInput.addEventListener("focus",function(){
+
+    validateEmail();
+
+});
+
+passwordInput.addEventListener("focus",function(){
+
+    validatePassword();
+
+});
+
+/* TYPE KARNE PAR ERROR CHECK */
+
+emailInput.addEventListener("input",function(){
+
+    validateEmail();
+
+    formMessage.innerText = "";
+
+});
+
+passwordInput.addEventListener("input",function(){
+
+    validatePassword();
+
+    formMessage.innerText = "";
+
+});
+
+/* LOGIN SUBMIT */
+
+loginForm.addEventListener("submit",function(event){
+
+    event.preventDefault();
+
+    const validEmail = validateEmail();
+    const validPassword = validatePassword();
+
+    if(!validEmail || !validPassword){
+
+        formMessage.innerText = "Please correct all errors above.";
+        formMessage.className = "form-message";
+
+        return;
+
+    }
+
+    formMessage.innerText = "Login form validated successfully!";
+    formMessage.className = "form-message success-message";
+
+    loginForm.reset();
+
+});
+
+/* IMAGE GALLERY PREVIEW */
+const galleryImages = document.querySelectorAll(".gallery-image");
+
+const imagePreview = document.getElementById("imagePreview");
+
+const largeImage = document.getElementById("largeImage");
+
+galleryImages.forEach(function(img){
+
+    img.addEventListener("click",function(){
+
+        imagePreview.style.display = "flex";
+        largeImage.src = img.src;
+
+    });
+
+});
+
+/* CLOSE IMAGE */
+document.getElementById("closePreview").addEventListener("click",function(){
+
+    imagePreview.style.display = "none";
+
+});
+
+imagePreview.addEventListener("click",function(event){
+
+    if(event.target === imagePreview){
+
+        imagePreview.style.display = "none";
+
+    }
+
+});
+
+/* SEARCH FUNCTION */
+const searchInput = document.getElementById("searchInput");
+const searchBtn = document.getElementById("searchBtn");
+const searchResult = document.getElementById("searchResult");
+
+function searchPage(){
+
+    const searchText = searchInput.value.trim().toLowerCase();
+
+    if(searchText === ""){
+
+        searchResult.innerText = "Please enter something to search.";
+        return;
+
+    }
+
+    const items = document.querySelectorAll(
+        ".login-box, .gallery h2, .gallery-image"
+    );
+
+    let found = false;
+
+    items.forEach(function(item){
+
+        const content = (
+            item.innerText || item.alt || ""
+        ).toLowerCase();
+
+        if(content.includes(searchText)){
+
+            found = true;
+
+        }
+
+    });
+
+    if(found){
+
+        searchResult.innerText = "Search result found!";
+
+        document.getElementById("loginSection").scrollIntoView({
+            behavior:"smooth"
+        });
+
+    }
+    else{
+
+        searchResult.innerText = "No results found.";
+
+    }
+
+}
+
+searchBtn.addEventListener("click",searchPage);
+
+searchInput.addEventListener("keydown",function(event){
+
+    if(event.key === "Enter"){
+
+        searchPage();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

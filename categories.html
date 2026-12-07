@@ -1,0 +1,996 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tendora | Categories</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f6f1e9;
+    color:#171717;
+    transition:0.3s;
+}
+
+/* DARK MODE */
+body.dark{
+    background:#171717;
+    color:white;
+}
+
+body.dark .card,
+body.dark .contact-form{
+    background:#292929;
+    color:white;
+}
+
+body.dark .card p,
+body.dark .header p{
+    color:#ccc;
+}
+
+body.dark .search-box input,
+body.dark .contact-form input,
+body.dark .contact-form textarea{
+    background:#333;
+    color:white;
+    border-color:#666;
+}
+
+/* NAVBAR */
+nav{
+    background:#111;
+    padding:18px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.logo{
+    color:#d1a354;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.logo a{
+    color:#d1a354;
+    text-decoration:none;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+}
+
+.nav-links a:hover{
+    color:#d1a354;
+}
+
+.menu-btn{
+    display:none;
+    background:#d1a354;
+    border:none;
+    padding:9px 13px;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.theme-btn{
+    background:#d1a354;
+    border:none;
+    padding:9px 13px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* SEARCH */
+.search-box{
+    text-align:center;
+    padding:20px;
+}
+
+.search-box input{
+    width:250px;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.search-box button{
+    padding:12px 18px;
+    background:#d1a354;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+#searchMessage{
+    margin-top:10px;
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    padding:60px 20px 30px;
+}
+
+.header h1{
+    font-size:45px;
+}
+
+.header p{
+    color:#666;
+    margin-top:10px;
+}
+
+/* CATEGORIES */
+.categories{
+    max-width:1200px;
+    margin:auto;
+    padding:30px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:8px;
+    overflow:hidden;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card img{
+    width:100%;
+    height:330px;
+    object-fit:cover;
+    cursor:pointer;
+}
+
+.card h2{
+    margin:18px 0 10px;
+}
+
+.card p{
+    color:#777;
+    padding:0 15px;
+    line-height:1.5;
+}
+
+.card a{
+    display:inline-block;
+    background:#111;
+    color:white;
+    padding:11px 22px;
+    margin:18px;
+    text-decoration:none;
+    border-radius:4px;
+}
+
+.card a:hover{
+    background:#d1a354;
+    color:#111;
+}
+
+/* IMAGE SLIDER */
+.slider{
+    max-width:900px;
+    margin:40px auto;
+    padding:20px;
+    text-align:center;
+}
+
+.slider h2{
+    margin-bottom:20px;
+}
+
+.slider img{
+    width:100%;
+    height:400px;
+    object-fit:cover;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.slider button{
+    background:#d1a354;
+    border:none;
+    padding:12px 25px;
+    margin:15px 8px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+/* IMAGE PREVIEW */
+.image-preview{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    z-index:1000;
+    justify-content:center;
+    align-items:center;
+}
+
+.image-preview img{
+    max-width:85%;
+    max-height:85%;
+    border-radius:10px;
+}
+
+.close-preview{
+    position:absolute;
+    top:20px;
+    right:35px;
+    color:white;
+    font-size:40px;
+    cursor:pointer;
+}
+
+/* CONTACT FORM */
+.contact-section{
+    max-width:650px;
+    margin:50px auto;
+    padding:20px;
+    text-align:center;
+}
+
+.contact-form{
+    background:white;
+    padding:30px;
+    border-radius:8px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.form-group{
+    text-align:left;
+    margin-bottom:12px;
+}
+
+.contact-form input,
+.contact-form textarea{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-family:Arial;
+}
+
+.error{
+    display:block;
+    color:red;
+    font-size:13px;
+    margin-top:5px;
+    min-height:15px;
+}
+
+.contact-form button{
+    background:#d1a354;
+    padding:12px 25px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+#formMessage{
+    margin-top:15px;
+    font-weight:bold;
+}
+
+/* FOOTER */
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:25px 20px;
+}
+
+footer span{
+    color:#d1a354;
+}
+
+.footer-links{
+    margin-top:20px;
+}
+
+.footer-links a{
+    color:white;
+    text-decoration:none;
+    margin:5px 7px;
+    display:inline-block;
+    font-size:14px;
+}
+
+.footer-links a:hover{
+    color:#d1a354;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+
+    .categories{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:800px){
+
+    nav{
+        padding:18px 20px;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .nav-links{
+        display:none;
+        width:100%;
+        flex-direction:column;
+        padding:15px 0;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .categories{
+        grid-template-columns:1fr;
+    }
+
+    .search-box input{
+        width:65%;
+    }
+
+    .slider img{
+        height:250px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+
+    <div class="logo">
+        <a href="home.html">Tendora</a>
+    </div>
+
+    <button class="menu-btn" id="menuBtn">☰</button>
+
+    <div class="nav-links" id="navLinks">
+
+        <a href="home.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="cart.html">Cart</a>
+        <a href="wishlist.html">Wishlist</a>
+
+        <button class="theme-btn" id="themeBtn">
+            🌙 Theme
+        </button>
+
+    </div>
+</nav>
+
+<!-- SEARCH BAR -->
+<div class="search-box">
+
+    <input type="text" id="searchInput"
+    placeholder="Search Categories...">
+
+    <button id="searchBtn">Search</button>
+
+    <p id="searchMessage"></p>
+
+</div>
+
+<!-- PAGE HEADER -->
+<section class="header">
+
+    <h1>Our Categories</h1>
+
+    <p>Choose your favourite fashion category.</p>
+
+</section>
+
+<!-- CATEGORY CARDS -->
+<section class="categories" id="categoriesSection">
+
+    <div class="card">
+
+        <img
+        src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80"
+        alt="Women Fashion"
+        class="gallery-image">
+
+        <h2>Women</h2>
+
+        <p>Elegant and modern fashion for women.</p>
+
+        <a href="shop.html">Shop Women</a>
+
+    </div>
+
+    <div class="card">
+
+        <img
+        src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80"
+        alt="Men Fashion"
+        class="gallery-image">
+
+        <h2>Men</h2>
+
+        <p>Classic and stylish fashion for men.</p>
+
+        <a href="shop.html">Shop Men</a>
+
+    </div>
+
+    <div class="card">
+
+        <img
+        src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=600&q=80"
+        alt="Kids Fashion"
+        class="gallery-image">
+
+        <h2>Kids</h2>
+
+        <p>Comfortable and cute fashion for kids.</p>
+
+        <a href="shop.html">Shop Kids</a>
+
+    </div>
+
+    <div class="card">
+
+        <img
+        src="https://images.unsplash.com/photo-1523779917675-b6ed3a42a561?auto=format&fit=crop&w=600&q=80"
+        alt="Fashion Accessories"
+        class="gallery-image">
+
+        <h2>Accessories</h2>
+
+        <p>Bags, glasses and accessories for your style.</p>
+
+        <a href="shop.html">Shop Accessories</a>
+
+    </div>
+
+</section>
+
+<!-- IMAGE SLIDER -->
+<section class="slider">
+
+    <h2>Fashion Gallery</h2>
+
+    <img id="sliderImage"
+    src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80"
+    alt="Fashion Slider">
+
+    <div>
+
+        <button id="prevBtn">Previous</button>
+
+        <button id="nextBtn">Next</button>
+
+    </div>
+
+</section>
+
+<!-- CONTACT FORM -->
+<section class="contact-section">
+
+    <h2 style="margin-bottom:20px;">Contact Us</h2>
+
+    <form class="contact-form" id="contactForm">
+
+        <div class="form-group">
+
+            <input type="text" id="name"
+            placeholder="Enter Your Name">
+
+            <small class="error" id="nameError"></small>
+
+        </div>
+
+        <div class="form-group">
+
+            <input type="email" id="email"
+            placeholder="Enter Your Email">
+
+            <small class="error" id="emailError"></small>
+
+        </div>
+
+        <div class="form-group">
+
+            <input type="tel" id="mobile"
+            placeholder="Enter Mobile Number">
+
+            <small class="error" id="mobileError"></small>
+
+        </div>
+
+        <div class="form-group">
+
+            <textarea id="message" rows="4"
+            placeholder="Enter Your Message"></textarea>
+
+            <small class="error" id="messageError"></small>
+
+        </div>
+
+        <button type="submit">Submit</button>
+
+        <p id="formMessage"></p>
+
+    </form>
+
+</section>
+
+<!-- IMAGE PREVIEW -->
+<div class="image-preview" id="imagePreview">
+
+    <span class="close-preview" id="closePreview">
+        &times;
+    </span>
+
+    <img id="largeImage" src="" alt="Large Image">
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+
+    <p>
+        © 2026 <span>Tendora</span> | All Rights Reserved
+    </p>
+
+    <div class="footer-links">
+
+        <a href="home.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="cart.html">Cart</a>
+        <a href="wishlist.html">Wishlist</a>
+
+    </div>
+
+</footer>
+
+<script>
+
+/* 1. RESPONSIVE NAVIGATION */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.onclick=function(){
+
+    navLinks.classList.toggle("active");
+
+};
+
+
+/* 2. DARK AND LIGHT MODE */
+
+document.getElementById("themeBtn").onclick=function(){
+
+    document.body.classList.toggle("dark");
+
+    if(document.body.classList.contains("dark")){
+
+        this.innerHTML="☀️ Light";
+
+        localStorage.setItem("tendoraTheme","dark");
+
+    }
+    else{
+
+        this.innerHTML="🌙 Theme";
+
+        localStorage.setItem("tendoraTheme","light");
+
+    }
+
+};
+
+
+/* SAVE THEME */
+
+if(localStorage.getItem("tendoraTheme")==="dark"){
+
+    document.body.classList.add("dark");
+
+    document.getElementById("themeBtn").innerHTML="☀️ Light";
+
+}
+
+
+/* 3. IMAGE SLIDER */
+
+const images=[
+
+    "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80",
+
+    "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80",
+
+    "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=900&q=80",
+
+    "https://images.unsplash.com/photo-1523779917675-b6ed3a42a561?auto=format&fit=crop&w=900&q=80"
+
+];
+
+let currentImage=0;
+
+const sliderImage=document.getElementById("sliderImage");
+
+document.getElementById("nextBtn").onclick=function(){
+
+    currentImage++;
+
+    if(currentImage>=images.length){
+        currentImage=0;
+    }
+
+    sliderImage.src=images[currentImage];
+
+};
+
+document.getElementById("prevBtn").onclick=function(){
+
+    currentImage--;
+
+    if(currentImage<0){
+        currentImage=images.length-1;
+    }
+
+    sliderImage.src=images[currentImage];
+
+};
+
+
+/* 4. IMAGE PREVIEW */
+
+const imagePreview=document.getElementById("imagePreview");
+
+const largeImage=document.getElementById("largeImage");
+
+document.querySelectorAll(".gallery-image").forEach(function(img){
+
+    img.onclick=function(){
+
+        largeImage.src=this.src;
+
+        imagePreview.style.display="flex";
+
+    };
+
+});
+
+sliderImage.onclick=function(){
+
+    largeImage.src=this.src;
+
+    imagePreview.style.display="flex";
+
+};
+
+document.getElementById("closePreview").onclick=function(){
+
+    imagePreview.style.display="none";
+
+};
+
+imagePreview.onclick=function(e){
+
+    if(e.target===imagePreview){
+
+        imagePreview.style.display="none";
+
+    }
+
+};
+
+
+/* 5. SEARCH FUNCTIONALITY */
+
+function searchWebsite(){
+
+    let searchValue=document.getElementById("searchInput").value.toLowerCase().trim();
+
+    let cards=document.querySelectorAll(".card");
+
+    let found=false;
+
+    let result=document.getElementById("searchMessage");
+
+    if(searchValue===""){
+
+        result.style.color="red";
+
+        result.innerText="Please enter a category name.";
+
+        return;
+
+    }
+
+    cards.forEach(function(card){
+
+        let content=card.innerText.toLowerCase();
+
+        if(content.includes(searchValue)){
+
+            card.style.display="block";
+
+            found=true;
+
+        }
+        else{
+
+            card.style.display="none";
+
+        }
+
+    });
+
+    if(found){
+
+        result.style.color="green";
+
+        result.innerText="Category Found!";
+
+        document.getElementById("categoriesSection").scrollIntoView({
+            behavior:"smooth"
+        });
+
+    }
+    else{
+
+        result.style.color="red";
+
+        result.innerText="No Category Found!";
+
+    }
+
+}
+
+document.getElementById("searchBtn").onclick=searchWebsite;
+
+document.getElementById("searchInput").addEventListener("keypress",function(e){
+
+    if(e.key==="Enter"){
+
+        searchWebsite();
+
+    }
+
+});
+
+
+/* 6. FORM VALIDATION */
+
+const contactForm=document.getElementById("contactForm");
+
+const nameInput=document.getElementById("name");
+
+const emailInput=document.getElementById("email");
+
+const mobileInput=document.getElementById("mobile");
+
+const messageInput=document.getElementById("message");
+
+const emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const mobilePattern=/^[0-9]{10}$/;
+
+
+/* CHECK NAME */
+
+function checkName(){
+
+    let value=nameInput.value.trim();
+
+    if(value===""){
+
+        document.getElementById("nameError").innerText=
+        "Please enter your name.";
+
+        return false;
+
+    }
+
+    document.getElementById("nameError").innerText="";
+
+    return true;
+
+}
+
+
+/* CHECK EMAIL */
+
+function checkEmail(){
+
+    let value=emailInput.value.trim();
+
+    if(value===""){
+
+        document.getElementById("emailError").innerText=
+        "Please enter your email.";
+
+        return false;
+
+    }
+    else if(!emailPattern.test(value)){
+
+        document.getElementById("emailError").innerText=
+        "Please enter a valid email.";
+
+        return false;
+
+    }
+
+    document.getElementById("emailError").innerText="";
+
+    return true;
+
+}
+
+
+/* CHECK MOBILE */
+
+function checkMobile(){
+
+    let value=mobileInput.value.trim();
+
+    if(value===""){
+
+        document.getElementById("mobileError").innerText=
+        "Please enter your mobile number.";
+
+        return false;
+
+    }
+    else if(!mobilePattern.test(value)){
+
+        document.getElementById("mobileError").innerText=
+        "Enter a valid 10 digit mobile number.";
+
+        return false;
+
+    }
+
+    document.getElementById("mobileError").innerText="";
+
+    return true;
+
+}
+
+
+/* CHECK MESSAGE */
+
+function checkMessage(){
+
+    let value=messageInput.value.trim();
+
+    if(value===""){
+
+        document.getElementById("messageError").innerText=
+        "Please enter your message.";
+
+        return false;
+
+    }
+
+    document.getElementById("messageError").innerText="";
+
+    return true;
+
+}
+
+
+/* CLICK ON INPUT BOX */
+
+nameInput.addEventListener("focus",checkName);
+
+emailInput.addEventListener("focus",checkEmail);
+
+mobileInput.addEventListener("focus",checkMobile);
+
+messageInput.addEventListener("focus",checkMessage);
+
+
+/* CHECK WHILE TYPING */
+
+nameInput.addEventListener("input",checkName);
+
+emailInput.addEventListener("input",checkEmail);
+
+mobileInput.addEventListener("input",checkMobile);
+
+messageInput.addEventListener("input",checkMessage);
+
+
+/* SUBMIT FORM */
+
+contactForm.addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    let a=checkName();
+
+    let b=checkEmail();
+
+    let c=checkMobile();
+
+    let d=checkMessage();
+
+    let result=document.getElementById("formMessage");
+
+    if(a && b && c && d){
+
+        result.style.color="green";
+
+        result.innerText="Form submitted successfully!";
+
+        contactForm.reset();
+
+    }
+    else{
+
+        result.style.color="red";
+
+        result.innerText="Please correct all errors above.";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
